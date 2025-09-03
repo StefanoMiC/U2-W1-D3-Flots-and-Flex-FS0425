@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Floats</title>
+
+    <style>
+        .container {
+            border: 2px solid black;
+        }
+
+        header {
+            background-color: palegreen;
+            padding-inline: 1rem;
+        }
+
+        header span {
+            font-size: 1.4rem;
+        }
+
+        header ul {
+            float: right;
+            margin: 0;
+            line-height: 1.7;
+            padding: 0;
+
+        }
+
+        header ul,
+        header ul li {
+            display: inline-block;
+        }
+
+        article {
+            background-color: aqua;
+        }
+
+        article img {
+
+            margin: 0.5rem;
+        }
+
+        article p {
+            background-color: aqua;
+            margin: 0;
+        }
+
+        /* classi clearfix da applicare al genitore di elementi in float */
+        .clearfix::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        .clearfix-2 {
+            display: flow-root;
+        }
+
+        footer {
+            background-color: black;
+            color: white;
+            padding-block: 0.5rem;
+            padding-inline: 1rem;
+        }
+
+        .col {
+            float: left;
+            min-height: 300px;
+            width: 33.333%;
+        }
+
+        /* i colori sono definiti nel file esterno style.css */
+
+        @media screen and (min-width: 360px) {
+            article img {
+                float: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header class="clearfix">
+            <span>Logo</span>
+            <ul>
+                <li>elemento</li>
+                <li>elemento</li>
+                <li>elemento</li>
+            </ul>
+        </header>
+        <article class="clearfix">
+            <img src="https://images.unsplash.com/photo-1756474215990-a18a9a0521d5?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="design lamp" height="240">
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Facilis ratione in molestias, soluta provident
+                veritatis quia ipsum consequatur esse illo magnam at. Mollitia placeat id deleniti delectus enim,
+                officia suscipit?
+                Reprehenderit omnis blanditiis recusandae voluptatum ut! Amet dolores, culpa optio odit quisquam sint
+                ratione possimus itaque quibusdam maxime praesentium aut ea, atque natus voluptate earum magnam rerum!
+                Nobis, ex nisi!</p>
+
+        </article>
+        <footer>Epicode&copy; 2025</footer>
+    </div>
+
+    <div class="container clearfix-2">
+        <div class="col aqua">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus veritatis commodi
+            mollitia earum. Deserunt quaerat voluptatem repudiandae corporis nostrum quis illo ducimus ipsum officiis
+            assumenda laudantium laboriosam, nemo dolores dolore.</div>
+        <div class="col coral">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Facilis eveniet dicta
+            dignissimos nihil aliquam beatae vero ipsam ut perferendis itaque autem possimus omnis, magnam at, commodi
+            alias eos ipsa amet.</div>
+        <div class="col crimson">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Atque optio vel quaerat unde
+            deserunt voluptatibus doloribus, asperiores voluptas iure magni eos nihil voluptatem non illo maiores
+            sapiente quas et quibusdam?</div>
+    </div>
+
+
+</body>
+
+</html>

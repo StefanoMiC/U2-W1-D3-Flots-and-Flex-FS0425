@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Flexbox</title>
+
+    <style>
+        h1,
+        h2 {
+            text-align: center;
+        }
+
+        .flex {
+            display: flex;
+            min-height: 30vh;
+            background-color: #ebebeb;
+        }
+
+        .n2 {
+            flex-direction: row-reverse
+        }
+
+        .n3 {
+            flex-direction: column;
+        }
+
+        .n3,
+        .n4,
+        .n9,
+        .n10 {
+            min-height: 80vh;
+        }
+
+        .n4 {
+            flex-direction: column-reverse
+        }
+
+        .n5 {
+            flex-wrap: wrap;
+            /* align-content può essere usato solo in combinazione con un wrap o wrap-reverse, 
+            altrimenti non ha nessun effetto sul container */
+            align-content: flex-start;
+            /* questo riporta gli elemnti che andranno su nuove righe ad avere un comportamento più normale,
+            agganciandosi subito dopo le righe precedenti */
+        }
+
+        .n6 {
+            justify-content: space-between;
+        }
+
+        .n7 {
+            align-items: center;
+        }
+
+        .n8 {
+            justify-content: center;
+            align-items: center;
+        }
+
+        .n9 {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .n10 {
+            align-items: center;
+
+            justify-content: center;
+        }
+
+        :where(.n10, .n11) .box {
+            height: unset;
+        }
+
+        .n11 {
+            justify-content: center;
+            align-items: baseline;
+            padding-block: 3rem;
+        }
+
+        .n11 img {
+            display: block;
+        }
+
+        @media screen and (min-width: 500px) {
+            .n12 .box:first-of-type {
+                order: 1
+                    /* diventerà l'ultimo elemento, perché tutti gli altri hanno valore 0 */
+            }
+
+
+            .n12 .box:nth-of-type(5) {
+                order: -1;
+                /* questo diventerà il primo */
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1>Flexbox</h1>
+
+    <h2>Flex default</h2>
+    <div class="container flex n1">
+        <div class="box green">1</div>
+        <div class="box aqua">2</div>
+        <div class="box coral">3</div>
+        <div class="box crimson">4</div>
+        <div class="box violet">5</div>
+    </div>
+
+    <h2>Flex: row-reverse</h2>
+    <div class="container flex n2">
+        <div class="box green">1</div>
+        <div class="box aqua">2</div>
+        <div class="box coral">3</div>
+        <div class="box crimson">4</div>
+        <div class="box violet">5</div>
+    </div>
+
+    <h2>Flex: column</h2>
+    <div class="container flex n3">
+        <div class="box green">1</div>
+        <div class="box aqua">2</div>
+        <div class="box coral">3</div>
+        <div class="box crimson">4</div>
+        <div class="box violet">5</div>
+    </div>
+
+    <h2>Flex: column-reverse</h2>
+    <div class="container flex n4">
+        <div class="box green">1</div>
+        <div class="box aqua">2</div>
+        <div class="box coral">3</div>
+        <div class="box crimson">4</div>
+        <div class="box violet">5</div>
+    </div>
+
+    <h2>Flex: wrap</h2>
+    <div class="container flex n5">
+        <div class="box green">1</div>
+        <div class="box aqua">2</div>
+        <div class="box coral">3</div>
+        <div class="box crimson">4</div>
+        <div class="box violet">5</div>
+    </div>
+
+    <h2>Flex: justify-content (main-axis)</h2>
+    <div class="container flex n6">
+        <div class="box green">1</div>
+        <div class="box aqua">2</div>
+        <div class="box coral">3</div>
+        <div class="box crimson">4</div>
+        <div class="box violet">5</div>
+    </div>
+
+    <h2>Flex: align-items (cross-axis)</h2>
+    <div class="container flex n7">
+        <div class="box green">1</div>
+        <div class="box aqua">2</div>
+        <div class="box coral">3</div>
+        <div class="box crimson">4</div>
+        <div class="box violet">5</div>
+    </div>
+
+    <h2>Flex: justify-content + align-items </h2>
+    <div class="container flex n8">
+        <div class="box green">1</div>
+        <div class="box aqua">2</div>
+        <div class="box coral">3</div>
+        <div class="box crimson">4</div>
+        <div class="box violet">5</div>
+    </div>
+
+    <h2>Flex: justify-content + align-items (direction: column)</h2>
+    <div class="container flex n9">
+        <div class="box green">1</div>
+        <div class="box aqua">2</div>
+        <div class="box coral">3</div>
+        <div class="box crimson">4</div>
+        <div class="box violet">5</div>
+    </div>
+
+    <h2>Flex: align-items: !== stretch</h2>
+    <div class="container flex n10">
+        <div class="box green">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis, iste?</div>
+        <div class="box aqua">Lorem ipsum dolor sit.</div>
+        <div class="box coral">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cumque doloremque harum tempora
+            quidem? Fugiat, ipsa?</div>
+        <div class="box crimson">Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus, ut!
+            Asperiores, tempore sequi dolore explicabo ratione vitae nobis reprehenderit alias, porro laboriosam,
+            necessitatibus nihil est consectetur sapiente natus sunt ullam?</div>
+        <div class="box violet">Lorem, ipsum.</div>
+    </div>
+
+    <h2>Flex: align-items: baseline</h2>
+    <div class="container flex n11">
+        <div class="box green"><img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt=""
+                width="100%">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis, iste?</div>
+        <div class="box aqua"><img src="https://www.salvatorepumo.it/wp-content/uploads/2022/07/logo-puma-oggi.png"
+                alt="" width="100%">Lorem ipsum dolor sit.</div>
+        <div class="box coral"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Under_armour_logo.svg"
+                alt="" width="100%">Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+            Cumque doloremque harum tempora
+            quidem? Fugiat, ipsa?</div>
+        <div class="box crimson"><img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Logo_NIKE.svg/1920px-Logo_NIKE.svg.png"
+                alt="" width="100%">Lorem ipsum dolor
+            sit amet consectetur adipisicing
+            elit. Necessitatibus, ut!
+            Asperiores, tempore sequi dolore explicabo ratione vitae nobis reprehenderit alias, porro laboriosam,
+            necessitatibus nihil est consectetur sapiente natus sunt ullam?</div>
+        <div class="box violet"><img
+                src="https://www.eskapeshop.com/media/codazon_cache/brand/400x400/logo/karl-kani.jpg" alt=""
+                width="100%">Lorem, ipsum.</div>
+    </div>
+
+    <!-- PROPRIETA' dei flex items -->
+    <h5>FLEX ITEMS</h5>
+    <hr>
+
+    <h2>Order: cambiare l'ordine naturale degli elementi del DOM via CSS</h2>
+    <div class="container flex n12">
+        <div class="box green">1</div>
+        <div class="box aqua">2</div>
+        <div class="box coral">3</div>
+        <div class="box crimson">4</div>
+        <div class="box violet">5</div>
+    </div>
+
+
+    <h2>Flex-grow: far crescere gli elementi dato uno spazio extra (se disponibile)</h2>
+    <div class="container flex n13">
+        <div class="box green" style="flex-grow: 1">1</div>
+        <div class="box aqua">2</div>
+        <div class="box coral" style="flex-grow: 5">3</div>
+        <div class="box crimson">4</div>
+        <div class="box violet">5</div>
+    </div>
+
+    <h2>Flex-shrink: far ridurre gli elementi rispetto alla loro dimensione iniziale (se eccedono lo spazio del loro
+        contenitore)</h2>
+    <div class="container flex n13">
+        <div class="box green" style="flex-grow: 3; flex-shrink: 3"></div>
+        <div class="box aqua">2</div>
+        <div class="box coral">3</div>
+        <div class="box crimson" style="flex-shrink: 0">4</div>
+        <div class="box violet">5</div>
+    </div>
+
+
+</body>
+
+</html>
